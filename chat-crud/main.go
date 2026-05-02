@@ -76,6 +76,32 @@ func main() {
 	http.HandleFunc("/session/status", handleSessionStatus)
 	http.HandleFunc("GET /admin/sessions/{user_id}", handleListSessionsByUser)
 
+	http.HandleFunc("/auth/jwt/login", handleJWTLogin)
+	http.HandleFunc("/auth/jwt/me", handleJWTProtected)
+
+	http.HandleFunc("/preview", authMiddleware(handleLinkPreview))
+	http.HandleFunc("/webhook/replay", authMiddleware(handleWebhookReplay))
+
+	http.HandleFunc("/import/filter", authMiddleware(handleImportFilter))
+	http.HandleFunc("/export/messages.csv", authMiddleware(handleExportMessagesCSV))
+	http.HandleFunc("/restore/bundle", authMiddleware(handleRestoreBundle))
+	http.HandleFunc("/attachments/download", authMiddleware(handleDownloadAttachment))
+
+	http.HandleFunc("/wallet/topup", handleWalletTopup)
+	http.HandleFunc("/wallet/transfer", handleWalletTransfer)
+	http.HandleFunc("/wallet/statement", handleWalletStatement)
+	http.HandleFunc("/wallet/refund", handleWalletRefund)
+
+	http.HandleFunc("POST /share/create", handleCreateShareLink)
+	http.HandleFunc("/s/", handleAcceptShareLink)
+	http.HandleFunc("/share/revoke", handleRevokeShareLink)
+
+	http.HandleFunc("/audit/append", handleAuditAppend)
+	http.HandleFunc("/admin/check-key", handleAdminApiCheck)
+	http.HandleFunc("/users/check", handleUsernameCheck)
+	http.HandleFunc("/auth/reset", handlePasswordResetRequest)
+	http.HandleFunc("/errors/report", handleErrorReport)
+
 	fmt.Println("Server starting on :8080...")
 	http.ListenAndServe(":8080", nil)
 }
